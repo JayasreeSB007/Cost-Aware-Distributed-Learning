@@ -1,0 +1,56 @@
+{
+    "project_title": "Cost-Aware Distributed Learning and Adaptive Model Retraining",
+    "dataset": {
+        "name": "Credit Card Fraud Detection",
+        "total_records": 1852394,
+        "initial_training_records": 370478,
+        "streaming_records": 1481916,
+        "batch_size": 20000,
+        "total_streaming_batches": 75,
+        "evaluated_batches": 5
+    },
+    "spark": {
+        "version": "3.5.3",
+        "master": "local[4]",
+        "training_partitions": 8,
+        "cpu_cores": 2
+    },
+    "random_forest": {
+        "num_trees": 50,
+        "max_depth": 10,
+        "max_bins": 64,
+        "num_features": 9,
+        "seed": 42,
+        "class_weight_legitimate": 0.5033955742039627,
+        "class_weight_fraud": 74.12525010004002
+    },
+    "drift_detection": {
+        "method": "ADWIN",
+        "delta": 0.002,
+        "transactions_monitored": 100000,
+        "drift_signals": 0
+    },
+    "cost_function": {
+        "alpha": 0.7,
+        "beta": 0.2,
+        "gamma": 0.1,
+        "false_negative_penalty": 10,
+        "false_positive_penalty": 1,
+        "reference_loss": 0.00139,
+        "reference_cpu_seconds": 186.58999999999992,
+        "reference_communication_mib": 104.1125659942627,
+        "reference_training_time": 124.4929019189999
+    },
+    "retraining_policy": {
+        "relative_loss_threshold": 0.2,
+        "benefit_horizon": 10,
+        "minimum_retrain_interval": 3,
+        "recovery_fraction": 0.6,
+        "persistent_degradation_batches": 2
+    },
+    "review1_results": {
+        "cumulative_cost": 2.414748201438849,
+        "retraining_triggers": 0,
+        "model_retention_decisions": 5
+    }
+}
